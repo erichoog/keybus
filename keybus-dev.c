@@ -88,6 +88,7 @@ static struct gpiod_lookup_table keybus_gpio_lookup = {
 #define IRQ_HANDLER_INIT -2
 #define IRQ_HANDLER_WAIT -1
 #define IRQ_HANDLER_SYNC_MS 2
+#define IRQ_HANDLER_DATA_SAMPLE_DELAY_US 50
 
 // circular buffer size, must be power of 2 [Documentation/circular-buffers.txt]
 #define CIRCULAR_BUFFER_SIZE 128
@@ -446,6 +447,7 @@ static irqreturn_t clk_irq_handler(int irq, void *dev_id) {
 
                 index = byte_index + 1 + (num_bits >> 3);
 
+                udelay(IRQ_HANDLER_DATA_SAMPLE_DELAY_US);
                 data = gpiod_get_value(gpio_data_desc) == 0 ? 1 : 0;
 
                 in_packets.buffer[index] =

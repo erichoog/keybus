@@ -14,6 +14,9 @@ Currently validated:
 - Raspberry Pi 3 Model B Rev 1.2 running Debian GNU/Linux 13.8 (trixie) with
   Linux `6.18.65+rpt-rpi-v8` (`aarch64`). The module was built, loaded and
   unloaded, and live keybus packet activity was observed.
+- On this Pi, delaying DATA sampling by 50 microseconds after CLK goes low
+  reduced CRC-error events from 195 in 60 seconds to zero in each of two
+  60-second runs. Status packet counts remained comparable across runs.
 
 Build-tested against Linux `6.12.47+rpt-rpi-v8` headers on the Debian 13.8
 system above; runtime testing was performed on `6.18.65+rpt-rpi-v8`.
